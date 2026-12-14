@@ -9,9 +9,27 @@
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
 [<img src="https://img.shields.io/static/v1?label=&message=JavaScript&color=brightgreen" />](https://github.com/topics/javascript) [<img src="https://img.shields.io/static/v1?label=&message=Web%20Scraping&color=important" />](https://github.com/topics/web-scraping) [<img src="https://img.shields.io/static/v1?label=&message=Rotating%20Proxies&color=blueviolet" />](https://github.com/topics/rotating-proxies)
+- [What is a Playwright proxy integration?](#what-is-a-playwright-proxy-integration)
 - [Requirements](#requirements)
 - [Integrating Datacenter Proxies](#integrating-datacenter-proxies)
 - [Integrating Residential Proxies](#integrating-residential-proxies)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+## What is a Playwright proxy integration?
+
+Playwright launches and controls real browsers from Node.js. A proxy integration is the small
+amount of configuration that makes those browsers send their traffic through a proxy server rather
+than straight out of your machine.
+
+Playwright makes this unusually tidy. Rather than juggling command-line switches and a credentials
+dialog, you pass a `proxy` object — `server`, `username`, `password` — to `chromium.launch()` or to
+a browser context, and every request from that browser goes through it. This guide does that with
+both Oxylabs [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877) and [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877), including picking a
+random proxy per run and targeting a specific country.
+
 ## Requirements
 
 ### Playwright
@@ -126,3 +144,58 @@ In this example, us-pr.oxylabs.io:10000 is the country specific entry point for 
 Another example is `gb-pr.oxylabs.io:20000`, which is the country specific entry point for United Kingdom.
 
 For a complete list of all entry points, see [Country Specific Entry Nodes](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings/select-country?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877).
+
+## Practical use cases
+
+| Use case | What it covers |
+| --- | --- |
+| Datacenter proxies | A proxy from the list passed to `chromium.launch()` with its credentials |
+| Residential proxies | The rotating entry node used instead of a fixed address |
+| Random selection | A proxy picked per run, so consecutive runs do not reuse one address |
+| Country targeting | A country-specific entry node, for results as they appear in that market |
+| Authentication | Username and password supplied in the `proxy` object rather than in the URL |
+| Verification | A request that prints the exit IP, confirming traffic really leaves through the proxy |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Does Playwright support proxies that need a username and password?
+
+Yes. Put them in the `proxy` object as `username` and `password` rather than embedding them in the server URL — Chromium will not accept credentials passed that way, which is the usual cause of a silent failure.
+
+### Can I use a different proxy for each page?
+
+Set the proxy on a browser context rather than on the browser: each `browser.newContext({proxy})` gets its own exit address, and contexts are cheap compared with launching a second browser.
+
+### How do I choose the country a request comes from?
+
+Use a country-specific entry node, or add the country to the proxy username. The [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings/select-country?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877) lists the available formats and country codes.
+
+### Should I use datacenter or residential proxies with Playwright?
+
+Datacenter proxies are faster and cheaper per request, which suits high-volume collection from targets that do not scrutinise the IP. Residential proxies come from real devices and are the better fit for consumer-facing sites and for location-sensitive results. Both are configured identically here — only the endpoint and credentials change.
+
+### How can I confirm the proxy is actually being used?
+
+Load `https://ip.oxylabs.io/location` in the automated browser and read what comes back. If the IP is the proxy's rather than your own, the integration is working; this is the check used at the end of each section.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877)
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877), and the [proxies documentation](https://developers.oxylabs.io/products/proxies?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877)
+- [Proxy integration guides](https://github.com/oxylabs/proxy-integrations) — the same setup for Selenium, Puppeteer, Scrapy, cURL and more
+- [Pricing](https://oxylabs.io/pricing/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
