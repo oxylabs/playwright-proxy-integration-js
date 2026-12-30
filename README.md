@@ -145,6 +145,23 @@ Another example is `gb-pr.oxylabs.io:20000`, which is the country specific entry
 
 For a complete list of all entry points, see [Country Specific Entry Nodes](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings/select-country?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877).
 
+### Multiple Country Selection
+
+To cover several markets with one launch configuration, keep the rotating server and list up to 20 ISO 3166-1 alpha-2 country codes in the `cc` parameter of the username:
+
+```javascript
+const launchOptions = {
+        proxy: {
+            server: 'pr.oxylabs.io:7777',
+            username: 'customer-USERNAME-cc-DE,FR,GB,US,LT',
+            password: 'PASSWORD'
+        },
+        headless: false
+    };
+```
+
+Exit nodes are spread across the listed countries in proportion to the pool available in each. City, state, ZIP and ASN targeting do not apply alongside a country list. The feature covers Residential and Mobile Proxies — see the [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=playwright-proxy-integration-js&groupid=877).
+
 ## Practical use cases
 
 | Use case | What it covers |
